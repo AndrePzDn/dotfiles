@@ -1,0 +1,6 @@
+require("modules.general")
+require("modules.windowrules")
+require("modules.layerrules")
+require("modules.monitors")
+require("modules.startup")
+require("modules.binds")

@@ -1,0 +1,11 @@
+hl.on("hyprland.start", function()
+	-- el tema debe estar generado antes de que las apps lean sus colores
+	hl.exec_cmd("sh -c 'theme-apply --no-reload; exec waybar'")
+	hl.exec_cmd("env QS_ICON_THEME=Adwaita quickshell")
+	hl.exec_cmd("hyprsunset")
+	hl.exec_cmd("awww-daemon")
+	hl.exec_cmd("sh -c 'sleep 1 && awww restore'")
+	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+end)

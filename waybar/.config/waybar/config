@@ -1,0 +1,158 @@
+{
+    "layer": "top",
+    "position": "top",
+    "mode": "dock",
+    "exclusive": true,
+    "gtk-layer-shell": true,
+    "passthrough": false,
+    "height": 44,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/os_button",
+        "hyprland/workspaces"
+    ],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "mpris",
+        "idle_inhibitor",
+        "tray",
+        "backlight",
+        "pulseaudio",
+        "custom/notifications",
+        "bluetooth",
+        "network",
+        "battery",
+        "power-profiles-daemon",
+        "custom/power"
+    ],
+
+    "custom/os_button": {
+        "format": "𝄢",
+        "on-click": "qs ipc call panels toggle launcher",
+        "tooltip": false
+    },
+    "hyprland/workspaces": {
+        "on-scroll-up": "hyprctl dispatch workspace r+1",
+        "on-scroll-down": "hyprctl dispatch workspace r-1"
+    },
+
+    "clock": {
+        "format": "{:%R %d-%m-%Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#c5c9c5'><b>{}</b></span>",
+                "days": "<span color='#a6a69c'><b>{}</b></span>",
+                "weeks": "<span color='#7fb4ca'><b>W{}</b></span>",
+                "weekdays": "<span color='#e6c384'><b>{}</b></span>",
+                "today": "<span color='#e46876'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    "mpris": {
+        "format": "{player_icon} {title}",
+        "format-paused": "{status_icon} {title}",
+        "player-icons": { "default": "▶" },
+        "status-icons": { "paused": "⏸" },
+        "max-length": 30,
+        "tooltip-format": "{artist} - {title}\n{album}"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+        "tooltip-format-activated": "Suspensión desactivada",
+        "tooltip-format-deactivated": "Suspensión normal"
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 3
+    },
+
+    "backlight": {
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Brillo {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%- -n"
+    },
+    "pulseaudio": {
+        "max-volume": 100,
+        "scroll-step": 5,
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+        "tooltip-format": "{volume}%",
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "custom/notifications": {
+        "exec": "qs ipc call notifs status 2>/dev/null || echo '{\"text\":\"󰂚\",\"class\":\"none\"}'",
+        "return-type": "json",
+        "signal": 8,
+        "interval": 60,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "qs ipc call panels toggle notifications",
+        "on-click-right": "qs ipc call notifs toggleDnd"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "{status}",
+        "tooltip-format-connected": "{device_alias}",
+        "on-click": "qs ipc call panels openTab network 1"
+    },
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰌙",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "qs ipc call panels openTab network 0",
+        "max-length": 50
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 20
+        },
+        "format": "<span font_family='SFMono Nerd Font' size='x-large'>{icon}</span> {capacity}%",
+        "format-charging": "<span font_family='SFMono Nerd Font' size='x-large'>󰂄</span> {capacity}%",
+        "format-plugged": "<span font_family='SFMono Nerd Font' size='x-large'>󰚥</span> {capacity}%",
+        "format-alt": "{time} <span font_family='SFMono Nerd Font' size='x-large'>{icon}</span>",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "qs ipc call panels toggle power"
+    }
+}

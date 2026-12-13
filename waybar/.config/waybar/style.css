@@ -1,0 +1,86 @@
+@import url("../../.local/state/theme/waybar.css");
+
+* {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	font-family: "SF Pro Text";
+	font-weight: 600;
+	font-size: 12.7px;
+	transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+window#waybar {
+	background: linear-gradient(to bottom, @bg_main 0%, transparent 100%);
+	color: @content_main;
+}
+
+tooltip {
+	background: @bg_tooltip;
+	border: 1px solid @border_main;
+	border-radius: 5px;
+}
+tooltip label {
+	color: @content_main;
+}
+
+/* Módulos de texto/íconos: padding y hover comunes */
+#custom-os_button, #workspaces button, #mpris, #idle_inhibitor,
+#tray, #backlight, #pulseaudio, #bluetooth, #network, #battery,
+#power-profiles-daemon, #clock, #custom-power, #custom-notifications {
+	padding: 0 8px;
+}
+#custom-os_button:hover, #workspaces button:hover, #mpris:hover, #idle_inhibitor:hover,
+#backlight:hover, #pulseaudio:hover, #bluetooth:hover, #network:hover, #battery:hover,
+#power-profiles-daemon:hover, #clock:hover, #custom-power:hover, #custom-notifications:hover {
+	background: @bg_hover;
+}
+
+#custom-os_button {
+	padding-right: 20px;
+}
+
+/* Todos los íconos del mismo tamaño */
+#custom-os_button, #pulseaudio, #bluetooth, #backlight, #idle_inhibitor,
+#custom-power, #custom-notifications, #power-profiles-daemon, #network {
+	font-family: "SFMono Nerd Font";
+	font-size: 18px;
+}
+
+/* Workspaces */
+#workspaces button {
+	padding: 3px 8px;
+	color: @content_inactive;
+}
+#workspaces button.active {
+	color: @content_main;
+	border-bottom: 3px solid @content_accent;
+}
+#workspaces button.urgent {
+	background: alpha(@warning_color, 0.25);
+	border-bottom: 3px dashed @warning_color;
+	color: @warning_color;
+}
+
+/* Estados */
+#idle_inhibitor.activated { color: @warning_color; }
+#pulseaudio.muted         { color: @content_inactive; }
+#bluetooth.off,
+#bluetooth.disabled       { color: @content_inactive; }
+#bluetooth.connected      { color: @content_accent; }
+#custom-notifications.has { color: @content_accent; }
+#custom-notifications.dnd { color: @content_inactive; }
+#network.disconnected     { color: @critical_color; }
+#battery.charging,
+#battery.plugged          { color: @ok_color; }
+#battery.warning:not(.charging)  { color: @warning_color; }
+#battery.critical:not(.charging) { color: @critical_color; }
+#power-profiles-daemon.performance { color: @critical_color; }
+#power-profiles-daemon.power-saver { color: @ok_color; }
+
+/* Tray */
+#tray > .passive         { border-bottom: none; }
+#tray > .active          { border-bottom: 3px solid @content_main; }
+#tray > .needs-attention { border-bottom: 3px solid @warning_color; }
+#tray > widget:hover     { background: @bg_hover; }

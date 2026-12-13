@@ -1,0 +1,15 @@
+/* Generado por theme-apply: {{name}} */
+@define-color bg_main        rgba({{bg|rgb}}, 0.75);
+@define-color bg_tooltip     rgba({{bg|rgb}}, 0.92);
+@define-color bg_hover       rgba({{fg|rgb}}, 0.12);
+@define-color bg_active      rgba({{fg|rgb}}, 0.20);
+
+@define-color border_main    rgba({{fg|rgb}}, 0.18);
+
+@define-color content_main     {{fg}};
+@define-color content_inactive {{dim}};
+@define-color content_accent   {{accent}};
+
+@define-color ok_color       {{success}};
+@define-color warning_color  {{warning}};
+@define-color critical_color {{error}};
